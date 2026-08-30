@@ -163,7 +163,6 @@ export default function WorkspacePage() {
     }
   };
 
-  // Local simulated fallback for instant instant offline testing
   const runSimulatedStream = async () => {
     const sleep = (ms: number) => new Promise(res => setTimeout(res, ms));
 
@@ -193,7 +192,7 @@ export default function WorkspacePage() {
     // 2. Developer
     setActiveAgent("developer");
     setStatus("developing");
-    setTerminalLogs(prev => prev + "[DEVELOPER AGENT] Writing source code across 12 files...\n");
+    setTerminalLogs(prev => prev + "[DEVELOPER AGENT] Writing source code across 14 files...\n");
     await sleep(1200);
 
     const mockFiles: Record<string, FileRecord> = {
@@ -223,7 +222,7 @@ export default function WorkspacePage() {
         language: "javascript",
         size_bytes: 2400,
         created_by_agent: "developer",
-        content: `import React, { useState } from 'react';\nimport { TodoCard } from './components/TodoCard';\n\nexport default function App() {\n  const [todos, setTodos] = useState([\n    { id: '1', title: 'Setup LangGraph Multi-Agent DAG', priority: 'high', completed: true },\n    { id: '2', title: 'Run Sandboxed Test Loop', priority: 'high', completed: true }\n  ]);\n  return (\n    <div className="min-h-screen bg-[#0B0F17] text-white p-8">\n      <h1 className="text-2xl font-bold">Nexus Todo App</h1>\n    </div>\n  );\n}`
+        content: `import React, { useState } from 'react';\nimport { TodoCard } from './components/TodoCard';\n\nexport default function App() {\n  const [todos, setTodos] = useState([\n    { id: '1', title: 'Setup LangGraph Multi-Agent DAG', priority: 'high', completed: true },\n    { id: '2', title: 'Run Sandboxed Test Loop', priority: 'high', completed: true }\n  ]);\n  return (\n    <div className="min-h-screen bg-[#000000] text-white p-8">\n      <h1 className="text-2xl font-bold">Nexus Todo App</h1>\n    </div>\n  );\n}`
       },
       "README.md": {
         path: "README.md",
@@ -301,7 +300,7 @@ export default function WorkspacePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070A0F] text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="min-h-screen bg-[#000000] text-zinc-100 flex flex-col selection:bg-zinc-800 selection:text-white">
       {/* Top Command Bar */}
       <Header
         projectName={projectName}
@@ -316,38 +315,34 @@ export default function WorkspacePage() {
 
       {/* Main Container */}
       <main className="flex-1 max-w-[1700px] w-full mx-auto p-4 md:p-6 lg:p-8 space-y-6">
-        {/* Hero Input Launcher (Only prominent when idle or expandable) */}
-        <section className="glass-panel-glow rounded-3xl p-5 md:p-7 border border-white/[0.08] relative overflow-hidden">
-          {/* Subtle background glow mesh */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
-
+        {/* Hero Input Launcher */}
+        <section className="glass-panel-glow rounded-2xl p-5 md:p-6 border border-zinc-800 relative">
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm md:text-base font-bold text-slate-100">
-                    Autonomous Software Engineer Prompt
+                  <h2 className="text-sm md:text-base font-bold text-white">
+                    Autonomous SWE Prompt Engine
                   </h2>
-                  <p className="text-xs text-slate-400">
-                    Describe any application — DevAgent will plan, code, test in Docker sandbox, and self-heal.
+                  <p className="text-xs text-zinc-400">
+                    Describe any software requirement — DevAgent decomposes, codes, tests, and self-heals in Docker.
                   </p>
                 </div>
               </div>
 
               {/* Template Presets */}
               <div className="hidden lg:flex items-center gap-2">
-                <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Presets:</span>
+                <span className="text-[11px] text-zinc-500 font-semibold uppercase tracking-wider">Presets:</span>
                 {promptPresets.map((preset, idx) => (
                   <button
                     key={idx}
                     onClick={() => setPrompt(preset.query)}
-                    className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all flex items-center gap-1.5"
+                    className="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition-all flex items-center gap-1.5"
                   >
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-400">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300 font-mono">
                       {preset.badge}
                     </span>
                     <span>{preset.title}</span>
@@ -359,7 +354,7 @@ export default function WorkspacePage() {
             {/* Prompt Input Form */}
             <form 
               onSubmit={(e) => { e.preventDefault(); handleStartBuilding(); }}
-              className="flex flex-col sm:flex-row gap-3"
+              className="flex flex-col sm:flex-row gap-2.5"
             >
               <div className="flex-1 relative">
                 <input
@@ -367,23 +362,23 @@ export default function WorkspacePage() {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="E.g., Build a Todo application with React frontend, Node.js backend and MongoDB..."
-                  className="w-full glass-input rounded-2xl px-4 py-3.5 text-xs md:text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+                  className="w-full glass-input rounded-xl px-4 py-3 text-xs md:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none font-mono"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isBuilding || !prompt.trim()}
-                className="px-6 py-3.5 rounded-2xl font-bold text-xs md:text-sm bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white shadow-xl shadow-indigo-600/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shrink-0"
+                className="px-5 py-3 rounded-xl font-semibold text-xs md:text-sm bg-white hover:bg-zinc-200 text-black shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shrink-0"
               >
                 {isBuilding ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-black" />
                     <span>Agents Working...</span>
                   </>
                 ) : (
                   <>
-                    <Zap className="w-4 h-4 fill-white" />
+                    <Zap className="w-4 h-4 fill-black" />
                     <span>Build Project</span>
                   </>
                 )}
@@ -405,53 +400,53 @@ export default function WorkspacePage() {
           {/* Right Column: Multi-Tab Workspace & Code Explorer (8 cols) */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             {/* Workspace Viewport Tabs */}
-            <div className="glass-panel rounded-2xl p-2 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5">
+            <div className="glass-panel rounded-xl p-1.5 flex flex-wrap items-center justify-between gap-2 border border-zinc-800">
+              <div className="flex items-center gap-1">
                 <button
                   onClick={() => setActiveTab('editor')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     activeTab === 'editor'
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                      ? 'bg-white text-black font-bold'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
                   }`}
                 >
-                  <Code2 className="w-4 h-4" />
+                  <Code2 className="w-3.5 h-3.5" />
                   <span>Files & Code ({Object.keys(fileTree).length})</span>
                 </button>
 
                 <button
                   onClick={() => setActiveTab('diff')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     activeTab === 'diff'
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                      ? 'bg-white text-black font-bold'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
                   }`}
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <RotateCcw className="w-3.5 h-3.5" />
                   <span>Self-Healing Diff {diff ? "⚡" : ""}</span>
                 </button>
 
                 <button
                   onClick={() => setActiveTab('preview')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     activeTab === 'preview'
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                      ? 'bg-white text-black font-bold'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
                   }`}
                 >
-                  <Eye className="w-4 h-4" />
+                  <Eye className="w-3.5 h-3.5" />
                   <span>Live App Preview</span>
                 </button>
 
                 <button
                   onClick={() => setActiveTab('scorecard')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     activeTab === 'scorecard'
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
+                      ? 'bg-white text-black font-bold'
+                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Quality Scorecard {reviewReport ? `(${reviewReport.score}/100)` : ""}</span>
                 </button>
               </div>
