@@ -1,19 +1,29 @@
 <div align="center">
 
 # 🤖 DevAgent AI
-### Autonomous Multi-Agent Software Development & Self-Healing SWE Platform
+### Autonomous Multi-Agent Software Development & Self-Healing Platform
 
 [![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-3b82f6?style=for-the-badge&logo=python&logoColor=white)]()
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Sandboxed_Harness-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Security](https://img.shields.io/badge/Security-Policy_Enforced-10B981?style=for-the-badge&logo=shield&logoColor=white)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-MIT-18181b?style=for-the-badge)](LICENSE)
 
 <br />
 
 <p align="center">
-  <strong>An autonomous software engineering agent that transforms natural language prompts into production-grade, tested full-stack codebases.</strong><br />
+  <strong>A production-oriented autonomous software engineering platform that transforms natural language requirements into fully functional, tested, and self-corrected full-stack codebases.</strong><br />
   Multi-Agent Task DAG • Docker Code Sandboxing • Automated Jest/Pytest Suites • Self-Healing Bug Fix Feedback Loops • Obsidian Cyber-Glass Command Center
+</p>
+
+<p align="center">
+  <a href="#-quick-start-guide">Quickstart</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-security-architecture--sandbox-boundaries">Security & Sandboxing</a> •
+  <a href="SECURITY.md">Security Policy</a> •
+  <a href="security/threat-model.md">Threat Model</a> •
+  <a href="#-senior-engineer-interview-cheat-sheet">Interview Q&A</a>
 </p>
 
 </div>
@@ -54,13 +64,13 @@
 ## 🚀 Key Architectural Features
 
 1. **👑 Manager Agent & Task DAG Decomposition**:
-   - Converts arbitrary natural language prompts into structured software specifications and an ordered Directed Acyclic Graph (DAG) of atomic engineering tasks.
+   - Converts natural language requirements into structured software specifications and an ordered Directed Acyclic Graph (DAG) of atomic engineering tasks.
 
 2. **💻 Developer Agent & Virtual Filesystem**:
    - Generates full directory trees in-memory, writes modular codebases, and performs targeted AST code patches.
 
 3. **🧪 Isolated Docker Sandbox Execution**:
-   - Executes untrusted AI-generated code in isolated ephemeral containers with strict CPU/memory limits and timeout watchdogs.
+   - Executes untrusted AI-generated code in isolated ephemeral containers with strict CPU/memory limits, non-root privileges, and timeout watchdogs.
 
 4. **🔄 Self-Healing Feedback Loop**:
    - If tests fail, the **Tester Agent** parses terminal stack traces and assertion errors, routing targeted bug context back to the **Developer Agent** for iterative correction until 100% of tests pass.
@@ -70,6 +80,16 @@
 
 6. **🖥️ Obsidian Cyber-Glass Command Center**:
    - Real-time Next.js 15 dashboard featuring live Server-Sent Events (SSE), an animated Agent DAG visualizer, a hierarchical file explorer, side-by-side Git diffs, and a live sandboxed app preview.
+
+---
+
+## 🛡️ Security Architecture & Sandbox Boundaries
+
+| Layer | Implementation & Enforcement | Security Documentation |
+| :--- | :--- | :--- |
+| **Sandbox Policy** | Dropped capabilities (`--cap-drop=ALL`), non-root (`UID 1000`), no network egress (`--network none`), 512MB RAM cap. | [`security/sandbox-policy.md`](security/sandbox-policy.md) |
+| **Threat Model** | STRIDE & OWASP Top 10 for LLM Applications mitigation matrix against Prompt Injections and ACE. | [`security/threat-model.md`](security/threat-model.md) |
+| **Disclosure Policy** | Responsible vulnerability reporting channels and security scope. | [`SECURITY.md`](SECURITY.md) |
 
 ---
 
@@ -102,14 +122,16 @@ flowchart TD
 
 ### 1. Run the Backend API Server
 ```bash
-cd devagent/backend
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
 python -m uvicorn app.main:app --port 8000 --reload
 ```
 
 ### 2. Run the Next.js Frontend Dashboard
 ```bash
-cd devagent/frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -124,4 +146,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | :--- | :--- |
 | **"What makes your project truly agentic?"** | *"Unlike standard one-shot prompt generators, DevAgent AI implements a stateful multi-agent loop using LangGraph. The Manager plans a task DAG, the Developer generates code, and the Tester executes it inside a sandboxed environment. If an assertion fails, the execution trace is parsed and fed back to the Developer to self-heal the code autonomously."* |
 | **"How do you prevent infinite hallucination loops?"** | *"We enforce strict state boundary limits (`max_iterations=3`) and inject structured assertion diffs (expected vs actual + failing line number) rather than raw noisy logs, preventing repetitive failure cycles."* |
-| **"How do you handle security for generated code?"** | *"Code execution is isolated inside ephemeral containers with CPU quotas, 512MB RAM caps, disabled network egress, and execution timeout watchdogs to prevent arbitrary code execution."* |
+| **"How do you handle security for generated code?"** | *"Code execution is isolated inside ephemeral containers with CPU quotas, 512MB RAM caps, disabled network egress, dropped Linux capabilities, and execution timeout watchdogs to prevent arbitrary code execution."* |
