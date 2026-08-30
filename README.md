@@ -1,29 +1,32 @@
 <div align="center">
 
-# 🤖 MyAppMyWeb
+# 🤖 MyAppMyWeb (DevAgent AI)
 ### Autonomous Multi-Agent Software Development & Self-Healing Platform
 
 [![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-000000?style=for-the-badge&logo=python&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-000000?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Sandboxed_Harness-000000?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Security](https://img.shields.io/badge/Security-Policy_Enforced-000000?style=for-the-badge&logo=shield&logoColor=white)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-MIT-000000?style=for-the-badge)](LICENSE)
 
 <br />
 
 <p align="center">
-  <strong>A state-of-the-art autonomous software engineering platform that transforms natural language prompts into fully functional, tested, and self-corrected full-stack codebases.</strong><br />
-  Multi-Agent Task DAG • Docker Code Sandboxing • Automated Jest/Pytest Suites • Self-Healing Feedback Loops • Monochrome Command Center
+  <strong>A state-of-the-art autonomous software engineering platform that transforms natural language prompts into production-grade, tested, and self-healed full-stack codebases.</strong><br />
+  Multi-Agent LangGraph DAG • Ephemeral Docker Code Sandboxing • Automated Jest/Supertest/Pytest Harnesses • Real-Time Self-Healing Feedback Loops • Interactive Live App Preview • 1-Click GitHub & ZIP Export
 </p>
 
 <p align="center">
-  <a href="#-quick-start-guide">Quickstart</a> •
   <a href="#-ui-command-center-showcase">UI Showcase</a> •
+  <a href="#-key-capabilities--workflow">Key Capabilities</a> •
   <a href="#-system-architecture">Architecture</a> •
   <a href="#-security-architecture--sandbox-boundaries">Security & Sandboxing</a> •
-  <a href="SECURITY.md">Security Policy</a> •
-  <a href="security/threat-model.md">Threat Model</a>
+  <a href="#-quick-start-guide">Quick Start</a> •
+  <a href="#-api-reference">API Reference</a> •
+  <a href="#-author">Author</a>
 </p>
 
 </div>
@@ -32,97 +35,107 @@
 
 ## 🖥️ UI Command Center Showcase
 
-MyAppMyWeb features an obsidian-monochrome command center dashboard built with **Next.js 15**, **Tailwind CSS**, and real-time **Server-Sent Events (SSE)**.
+<div align="center">
 
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│  🤖 MYAPPMYWEB    v1.0   │  ⏱️ TIME: 00:05s   │  🪙 TOKENS: 22,070 ($0.051)  │  📁 FILES: 15  │ [📥 ZIP] [🐙 GitHub]│
-├────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│  ⚡ Autonomous SWE Prompt Engine                                                                        │
-│  [ "Build me a Todo application with React frontend, Node.js backend, MongoDB and Auth" ] [▶ Build]   │
-├────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│  ● MULTI-AGENT STATE MACHINE (LANGGRAPH DAG)                                                           │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐      │
-│  │ 👑 Manager   │ ─► │ 💻 Developer │ ─► │ 🧪 Tester    │ ─► │ 🛡️ Reviewer  │ ─► │ 📝 Doc Agent │      │
-│  │  Spec & DAG  │    │  Code Gen    │    │  Docker Test │    │  Security    │    │  OpenAPI     │      │
-│  └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘      │
-├──────────────────────────┬─────────────────────────────────────────────────────────────────────────────┤
-│ 📋 TASK EXECUTION DAG    │ 💻 WORKSPACE: [📁 Files & Code (15)] [🔄 Self-Healing Diff] [🖥️ Live App]     │
-│ 9/9 (100% Completed)     ├─────────────────────────────────────────────────────────────────────────────┤
-│                          │ 📁 EXPLORER (15 Files)   │ ~/workspace/backend/src/server.js                │
-│ ✓ TASK-01 Init Repo      │   ├── package.json       │ 1  const express = require('express');           │
-│ ✓ TASK-02 DB Schemas     │   ├── backend/server.js  │ 2  const cors = require('cors');                 │
-│ ✓ TASK-03 Auth Security  │   ├── frontend/App.jsx   │ 3  app.use(cors({ origin: '*' }));               │
-│ ✓ TASK-04 REST APIs      │   └── tests/api.test.js  │ 4  app.use('/api/v1/todos', todoRoutes);         │
-│ ✓ TASK-05 API Client     ├──────────────────────────┴──────────────────────────────────────────────────┤
-│ ✓ TASK-06 React UI       │ 📟 SANDBOX DOCKER STREAM                                                    │
-│ ✓ TASK-07 Test Harness   │   ✓ PASS: Server & Route Initialization (14ms)                              │
-│ ✓ TASK-08 Security Audit │   ✗ FAIL: Empty Todo Title Validation (Expected 400 Bad Request)            │
-│ ✓ TASK-09 Documentation  │   ⚡ [SANDBOX ALERT] Triggering Developer Agent Self-Healing loop...           │
-│                          │   ✓ PASS: Re-test on patched code — All 8 assertions PASSED (100%)          │
-└──────────────────────────┴─────────────────────────────────────────────────────────────────────────────┘
-```
+### 1. Master Command Center & Multi-Agent LangGraph DAG
+*Autonomous SWE Prompt Engine with presets, visual 5-Agent DAG pipeline, 9-stage task checklist, and multi-file code viewer.*
+
+![Master Command Center & Multi-Agent DAG](docs/images/dashboard-overview.png)
+
+<br />
+
+### 2. Ephemeral Docker Sandbox Stream & Autonomous Self-Healing Loop
+*Real-time containerized test execution catching assertion errors and automatically triggering developer agent self-healing loops.*
+
+![Docker Sandbox Stream & Self-Healing](docs/images/docker-stream-self-healing.png)
+
+<br />
+
+### 3. Interactive Live App Preview Sandbox
+*Instant live application sandbox with responsive device switcher (Desktop, Tablet, Mobile), theme toggle, and interactive state.*
+
+![Interactive Live App Preview](docs/images/live-app-preview.png)
+
+<br />
+
+### 4. 1-Click Export & Direct Push to GitHub Integration
+*Publish generated full-stack repositories directly to GitHub with automated manifests or download complete ZIP bundles.*
+
+![Direct GitHub Export Modal](docs/images/github-export-modal.png)
+
+</div>
 
 ---
 
 ## 🌟 Key Capabilities & Workflow
 
-### 1. 🧠 Multi-Agent Orchestration (LangGraph DAG)
-Unlike one-shot LLM generators, MyAppMyWeb orchestrates **5 specialized autonomous agents** connected in a stateful execution graph:
+### 1. 🧠 Multi-Agent Orchestration (LangGraph State Machine)
+Unlike naive single-prompt code generators, **MyAppMyWeb** orchestrates **5 specialized autonomous agents** connected in a stateful execution graph:
 
-| Agent | Responsibility | Core Deliverable |
+```text
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐     ┌──────────────────┐     ┌──────────────────┐
+│  👑 Manager     │ ──► │  💻 Developer    │ ──► │  🧪 Tester      │ ──► │  🛡️ Reviewer     │ ──► │  📝 Doc Agent    │
+│  Spec & Task DAG│     │  Code Synthesis  │     │  Docker Sandbox │     │  Security & AST  │     │  README & OpenAPI│
+└─────────────────┘     └──────────────────┘     └─────────────────┘     └──────────────────┘     └──────────────────┘
+                               ▲                          │
+                               └────── Failing Trace ─────┘
+                                    (Self-Healing Loop)
+```
+
+| Agent | Responsibility | Core Deliverables |
 | :--- | :--- | :--- |
-| **👑 Manager Agent** | Natural Language Spec Decomposition | Technical Architecture, Tech Stack & 9-Task DAG |
-| **💻 Developer Agent** | Full-stack Implementation & Code Patching | 15+ Source Files across Backend & Frontend |
-| **🧪 Tester Agent** | Automated Test Generation & Sandboxing | Unit & Integration Test Suites (Jest/Supertest) |
-| **🔄 Self-Healing Router** | Failure Trace Inspection & Auto-Correction | Real-time Before/After Git Diff Patches |
-| **🛡️ Reviewer Agent** | Static Code Analysis & Security Audit | Grade A+ (96/100) Quality Scorecard & OWASP Review |
-| **📝 Documentation Agent** | Production Documentation | Markdown Architecture & OpenAPI 3.0 Specs |
+| **👑 Manager Agent** | Natural Language Spec Decomposition | Technical Architecture, Tech Stack Selection, and 9-Stage Task Execution DAG |
+| **💻 Developer Agent** | Full-Stack Multi-File Synthesis | 15+ Source Files across Frontend (React/Next.js) & Backend (Express/FastAPI/MongoDB) |
+| **🧪 Tester Agent** | Automated Test Generation & Sandboxing | Unit & Integration Test Suites (Jest, Supertest, Pytest) executed in Docker |
+| **🔄 Self-Healing Router**| Failure Trace Inspection & Auto-Correction | Real-time AST error diagnosis and Before/After Git Diff patches |
+| **🛡️ Reviewer Agent** | Static Code Analysis & Security Audit | Grade A+ (96/100) Quality Scorecard, OWASP Top 10 compliance check |
+| **📝 Doc Agent** | Production-Ready Documentation | Comprehensive README, API documentation, and OpenAPI 3.0 specifications |
 
 ---
 
-### 2. 🔄 Self-Healing Bug Correction Loop
-When an assertion fails inside the Docker sandbox, the platform autonomously executes a closed-loop repair cycle:
+### 2. 🔄 Closed-Loop Self-Healing Engine
+When an assertion fails inside the Docker test sandbox, the platform automatically intercepts the error, locates the failing line, and triggers a surgical repair:
 
 ```mermaid
 flowchart TD
-    Tester[🧪 Tester Agent: Executes Test Suite] --> AssertCheck{Assertions Pass?}
-    AssertCheck -- Yes --> Reviewer[🛡️ Reviewer Agent: Security Audit]
-    AssertCheck -- No --> TraceExtractor[Extract Failing File, Line & AssertionError]
-    TraceExtractor --> DevPatch[💻 Developer Agent: Synthesizes Corrected Code]
-    DevPatch --> DiffRecord[Record Unified Git Diff: Old vs Self-Healed]
-    DiffRecord --> SandboxRetest[🐳 Docker Sandbox: Re-run Test Harness]
+    Tester["🧪 Tester Agent: Executes Test Suite in Docker"] --> AssertCheck{"All Tests Pass?"}
+    AssertCheck -- Yes --> Reviewer["🛡️ Reviewer Agent: Security & AST Audit"]
+    AssertCheck -- No --> TraceExtractor["Extract Failing File, Line Number & AssertionError"]
+    TraceExtractor --> DevPatch["💻 Developer Agent: Synthesizes Corrected Code"]
+    DevPatch --> DiffRecord["Record Unified Git Diff: Old vs Self-Healed"]
+    DiffRecord --> SandboxRetest["🐳 Docker Sandbox: Re-run Test Harness"]
     SandboxRetest --> AssertCheck
+    Reviewer --> DocAgent["📝 Doc Agent: OpenAPI & Final Artifacts"]
 ```
 
 ---
 
 ### 3. 🖥️ Interactive Live App Preview Sandbox
-The command center includes a simulated web environment allowing instant interaction with the generated application:
-- **Responsive Viewport Switcher**: Toggle seamlessly between `🖥️ Desktop (100%)`, `💻 Tablet (720px)`, and `📱 Mobile (375px)`.
-- **Live State Management**: Create, toggle, filter, and delete tasks in real-time.
-- **Theme Support**: Integrated dark/light mode toggle.
+- **Responsive Viewport Toggles**: Seamlessly test generated apps across `🖥️ Desktop (100%)`, `💻 Tablet (720px)`, and `📱 Mobile (375px)`.
+- **Isolated Iframe Execution**: Live interactivity without host machine contamination.
+- **Dynamic State Simulation**: Add, filter, complete, and delete records in real-time.
+- **Theme Support**: Integrated dark and light mode toggle.
 
 ---
 
 ### 4. 📦 1-Click Export & GitHub Integration
-- **Download ZIP**: Instantly bundle the entire generated workspace into a standard zip archive.
-- **Push to GitHub**: Direct OAuth/Personal Access Token integration to publish the generated codebase into a new remote repository with atomic commit history.
+- **Download Standalone ZIP**: Instantly bundle the entire generated workspace into a ready-to-run archive.
+- **Push to GitHub**: Direct Personal Access Token / OAuth integration to scaffold a new remote repository with atomic commit history.
 
 ---
 
 ## 🛡️ Security Architecture & Sandbox Boundaries
 
-MyAppMyWeb executes generated code inside hardened ephemeral environments to prevent Arbitrary Code Execution (ACE) and sandbox escapes.
+MyAppMyWeb executes generated code inside hardened ephemeral environments to prevent Arbitrary Code Execution (ACE) and sandbox escapes:
 
 | Control | Specification | Security Objective |
 | :--- | :--- | :--- |
-| **Network Isolation** | `--network none` | Prevents unauthorized telemetry, data exfiltration, or reverse shells. |
-| **User Privileges** | `UID 1000:1000` (Non-Root) | Disables root escalation inside the container. |
-| **Root Filesystem** | `read-only` | Protects base system libraries and container binaries from mutation. |
-| **Linux Capabilities** | `--cap-drop=ALL` | Drops all raw kernel, socket, and mounting capabilities. |
-| **Resource Limits** | `512MB RAM`, `1.0 CPU`, `64 PIDs` | Prevents fork bombs and Host Out-of-Memory (OOM) starvation. |
-| **Execution Watchdog** | `30 Seconds Timeout` | Terminates blocking infinite loops automatically. |
+| **Network Isolation** | `--network none` | Prevents unauthorized telemetry, external network access, and reverse shells. |
+| **User Privileges** | `UID 1000:1000` (Non-Root) | Disables root privilege escalation inside the container. |
+| **Root Filesystem** | `read-only` | Protects base system libraries and container binaries from unauthorized tampering. |
+| **Linux Capabilities**| `--cap-drop=ALL` | Drops all raw kernel, socket, and mounting capabilities. |
+| **Resource Limits** | `512MB RAM`, `1.0 CPU`, `64 PIDs` | Prevents fork bombs and Host Out-of-Memory (OOM) resource starvation. |
+| **Execution Watchdog** | `30s Strict Timeout` | Terminates blocking or infinite loops automatically. |
 
 > Detailed documentation: [**`SECURITY.md`**](SECURITY.md) • [**`security/threat-model.md`**](security/threat-model.md) • [**`security/sandbox-policy.md`**](security/sandbox-policy.md)
 
@@ -133,7 +146,7 @@ MyAppMyWeb executes generated code inside hardened ephemeral environments to pre
 ```mermaid
 flowchart TD
     subgraph UI["Frontend: Next.js 15 Command Center"]
-        PromptBox["Prompt Engine Launcher"]
+        PromptBox["Autonomous SWE Prompt Engine"]
         AgentDAG["Multi-Agent State Graph Visualizer"]
         TaskBoard["Task DAG Checklist (9 Stages)"]
         FileTree["Hierarchical Explorer & Syntax Viewer"]
@@ -174,17 +187,17 @@ flowchart TD
 ## 🛠️ Quick Start Guide
 
 ### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- (Optional) Docker
+- **Python 3.10+**
+- **Node.js 18+** & **npm**
+- *(Optional)* **Docker Desktop** (for containerized execution)
 
 ### 1. Start Backend Server
 ```bash
 cd backend
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .\.venv\Scripts\activate
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m uvicorn app.main:app --port 8001 --reload
+python -m uvicorn app.main:app --port 8000 --reload
 ```
 
 ### 2. Start Frontend Command Center
@@ -194,11 +207,22 @@ npm install
 npm run dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+Open **[http://localhost:3000](http://localhost:3000)** in your browser!
 
 ---
 
-## 📂 Project Structure
+## 📊 API Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/agent/run/stream` | Stream real-time agent execution events, DAG progress, and Docker logs via SSE |
+| `GET` | `/api/v1/agent/export-zip` | Download the generated project files as a compressed ZIP archive |
+| `POST` | `/api/v1/agent/push-github` | Export the generated codebase directly to a remote GitHub repository |
+| `GET` | `/health` | Service health check and uptime status |
+
+---
+
+## 📂 Repository Structure
 
 ```text
 MyAppMyWeb/
@@ -207,6 +231,12 @@ MyAppMyWeb/
 │   │   ├── ci.yml                # CI Test & Verification Pipeline
 │   │   └── security-scan.yml     # CodeQL & Security Scanner
 │   └── dependabot.yml            # Automated Dependency Management
+├── docs/
+│   └── images/                   # High-Resolution UI Screenshots
+│       ├── dashboard-overview.png
+│       ├── docker-stream-self-healing.png
+│       ├── live-app-preview.png
+│       └── github-export-modal.png
 ├── backend/
 │   ├── app/
 │   │   ├── agents/               # Multi-Agent Definitions
@@ -215,29 +245,20 @@ MyAppMyWeb/
 │   │   │   ├── tester.py         # Test Harness Runner
 │   │   │   ├── reviewer.py       # Static Code & AST Security Audit
 │   │   │   └── documentation.py  # Markdown & OpenAPI Generator
-│   │   ├── api/
-│   │   │   └── routes_agent.py   # SSE Stream & Export Endpoints
-│   │   ├── graph/
-│   │   │   ├── state.py          # StateGraph Pydantic Schemas
-│   │   │   └── workflow.py       # LangGraph Orchestrator
-│   │   ├── sandbox/
-│   │   │   ├── docker_runner.py  # Container Sandboxing Engine
-│   │   │   └── virtual_fs.py     # In-Memory Virtual Filesystem
-│   │   ├── core/config.py
-│   │   └── main.py               # FastAPI Entrypoint
+│   │   ├── api/                  # FastAPI REST & SSE Endpoints
+│   │   ├── graph/                # LangGraph StateGraph Engine
+│   │   ├── sandbox/              # Docker & Virtual FS Sandboxing
+│   │   └── main.py               # Application Entrypoint
 │   ├── Dockerfile
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── globals.css       # Obsidian-Monochrome Styles
-│   │   │   ├── layout.tsx
-│   │   │   └── page.tsx          # Master Command Center
-│   │   └── components/
-│   │       ├── Header.tsx        # Command Bar & Telemetry
+│   │   ├── app/                  # Next.js 15 App Router
+│   │   └── components/           # Command Center UI Components
+│   │       ├── Header.tsx        # Telemetry & Status Bar
 │   │       ├── AgentDAGVisualizer.tsx
 │   │       ├── TaskBoard.tsx     # 9-Stage Task Execution Checklist
-│   │       ├── CodeEditorView.tsx# Explorer & Syntax Viewer
+│   │       ├── CodeEditorView.tsx# Explorer & Code Viewer
 │   │       ├── DiffViewer.tsx    # Self-Healing Git Diff Comparison
 │   │       ├── LiveAppPreview.tsx# Interactive App Simulator
 │   │       ├── ScorecardReview.tsx # Security & Quality Scorecard
@@ -248,14 +269,21 @@ MyAppMyWeb/
 ├── security/
 │   ├── threat-model.md           # STRIDE & OWASP Mitigation Matrix
 │   └── sandbox-policy.md         # Hardening & Security Standards
-├── vibe-design-fixer/
-│   └── SKILL.md                  # Vibe Design Audit Skill
 ├── docker-compose.yml
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
+
+---
+
+## 👤 Author
+
+Developed with ❤️ by **[Ishant6565](https://github.com/Ishant6565)**.
+
+- **GitHub Profile**: [@Ishant6565](https://github.com/Ishant6565)
+- **Repository**: [https://github.com/Ishant6565/GenAI-Software-Developer-Agent](https://github.com/Ishant6565/GenAI-Software-Developer-Agent)
 
 ---
 
