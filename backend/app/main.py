@@ -25,7 +25,7 @@ app.include_router(agent_router, prefix=settings.API_V1_STR)
 def health_check():
     return {
         "status": "online",
-        "service": "DevAgent AI Orchestrator",
+        "service": "MyAppMyWeb Orchestrator",
         "version": settings.VERSION
     }
 

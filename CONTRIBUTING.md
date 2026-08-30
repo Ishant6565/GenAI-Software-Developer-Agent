@@ -1,6 +1,6 @@
-# 🤝 Contributing to DevAgent AI
+# 🤝 Contributing to MyAppMyWeb
 
-Thank you for your interest in contributing to **DevAgent AI**! We welcome contributions to our autonomous multi-agent architecture, sandboxing security, and UI experience.
+Thank you for your interest in contributing to **MyAppMyWeb**! We welcome contributions to our autonomous multi-agent architecture, sandboxing security, and UI experience.
 
 ---
 

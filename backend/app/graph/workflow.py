@@ -257,7 +257,7 @@ class DevAgentWorkflow:
             "total_files": len(self.vfs.files),
             "tokens": tokens_counter,
             "cost": round(cost_counter, 4),
-            "message": "🎉 DevAgent AI has autonomously built, tested, and validated your complete project!"
+            "message": "🎉 MyAppMyWeb has autonomously built, tested, and validated your complete project!"
         }
 
 workflow_engine = DevAgentWorkflow()

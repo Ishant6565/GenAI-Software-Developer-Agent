@@ -71,7 +71,7 @@ export const LiveAppPreview: React.FC<LiveAppPreviewProps> = ({ projectName }) =
         {/* URL Bar */}
         <div className="flex items-center gap-2 flex-1 max-w-md bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span className="text-slate-500">https://preview.devagent.local:3000/</span>
+          <span className="text-slate-500">https://preview.myappmyweb.local:3000/</span>
         </div>
 
         {/* Viewport Toggles */}

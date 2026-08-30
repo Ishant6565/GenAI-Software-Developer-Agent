@@ -1,6 +1,6 @@
 # 🛡️ Security Policy & Threat Disclosure
 
-DevAgent AI is committed to maintaining the highest security posture for autonomous agent workflows and untrusted code execution.
+MyAppMyWeb is committed to maintaining the highest security posture for autonomous agent workflows and untrusted code execution.
 
 ---
 
@@ -15,7 +15,7 @@ DevAgent AI is committed to maintaining the highest security posture for autonom
 
 ## 🛑 Security Architecture & Sandbox Boundaries
 
-DevAgent AI processes natural language requirements to generate and execute full-stack code. To prevent Arbitrary Code Execution (ACE) and Remote Code Execution (RCE) vulnerabilities:
+MyAppMyWeb processes natural language requirements to generate and execute full-stack code. To prevent Arbitrary Code Execution (ACE) and Remote Code Execution (RCE) vulnerabilities:
 
 1. **Ephemeral Sandboxing**: All user-generated code is executed inside ephemeral, isolated Docker containers or isolated sandbox processes with `read-only` root filesystems.
 2. **Network Egress Isolation**: Sandbox containers operate with `--network none` by default to prevent unauthorized telemetry, reverse shells, or data exfiltration.
@@ -27,7 +27,7 @@ DevAgent AI processes natural language requirements to generate and execute full
 
 ## 🚨 Reporting a Vulnerability
 
-If you discover a potential security vulnerability in DevAgent AI:
+If you discover a potential security vulnerability in MyAppMyWeb:
 
 1. **Do NOT open a public issue.**
 2. Send a detailed report directly to the security maintainers via email at **`ishant.security@gmail.com`** or submit an advisory through [GitHub Private Vulnerability Reporting](https://github.com/Ishant6565/GenAI-Software-Developer-Agent/security/advisories).

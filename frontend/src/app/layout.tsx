@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DevAgent AI — Autonomous Multi-Agent SWE Platform",
+  title: "MyAppMyWeb — Autonomous Multi-Agent SWE Platform",
   description: "Autonomous software development platform powered by LangGraph, Docker sandboxes, and self-healing test loops.",
 };
 

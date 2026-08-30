@@ -1,6 +1,6 @@
 # 🐳 Sandbox Isolation & Execution Security Policy
 
-DevAgent AI enforces strict defense-in-depth isolation standards for all dynamic test executions and test runners.
+MyAppMyWeb enforces strict defense-in-depth isolation standards for all dynamic test executions and test runners.
 
 ---
 
@@ -10,7 +10,7 @@ When running dynamic test suites, the sandbox execution engine applies the follo
 
 ```bash
 docker run --rm \
-  --name "devagent-sandbox-$(uuid)" \
+  --name "myappmyweb-sandbox-$(uuid)" \
   --user 1000:1000 \
   --read-only \
   --tmpfs /tmp:rw,noexec,nosuid,size=64m \

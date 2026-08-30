@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤖 DevAgent AI
+# 🤖 MyAppMyWeb
 ### Autonomous Multi-Agent Software Development & Self-Healing Platform
 
 [![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-000000?style=for-the-badge&logo=python&logoColor=white)](https://langchain-ai.github.io/langgraph/)
@@ -32,7 +32,7 @@
 
 ## 🌟 Overview & Capabilities
 
-**DevAgent AI** moves beyond simple one-shot LLM code generation. It functions as a **stateful multi-agent software engineering team** that collaborates to plan, build, execute, test, self-correct, and review complete projects.
+**MyAppMyWeb** moves beyond simple one-shot LLM code generation. It functions as a **stateful multi-agent software engineering team** that collaborates to plan, build, execute, test, self-correct, and review complete projects.
 
 ### 🧠 Specialized Autonomous Agents
 

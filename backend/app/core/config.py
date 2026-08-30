@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings
 from typing import Optional
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "DevAgent AI - Autonomous SWE Platform"
+    PROJECT_NAME: str = "MyAppMyWeb - Autonomous SWE Platform"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
     

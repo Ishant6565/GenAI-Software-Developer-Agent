@@ -68,7 +68,7 @@ export default function WorkspacePage() {
   const [diff, setDiff] = useState<DiffEntry | undefined>(undefined);
   const [testReport, setTestReport] = useState<TestReport | undefined>(undefined);
   const [reviewReport, setReviewReport] = useState<ReviewReport | undefined>(undefined);
-  const [terminalLogs, setTerminalLogs] = useState<string>("$ DevAgent AI ready. Enter requirements to dispatch autonomous agents.\n");
+  const [terminalLogs, setTerminalLogs] = useState<string>("$ MyAppMyWeb ready. Enter requirements to dispatch autonomous agents.\n");
   const [agentThoughts, setAgentThoughts] = useState<string[]>([]);
   const [tokens, setTokens] = useState(0);
   const [cost, setCost] = useState(0);
@@ -100,7 +100,7 @@ export default function WorkspacePage() {
     setIsBuilding(true);
     setStatus("planning");
     setActiveAgent("manager");
-    setTerminalLogs("$ devagent orchestrate --prompt=\"" + prompt + "\"\n[SYSTEM] Initializing LangGraph multi-agent workspace...\n");
+    setTerminalLogs("$ myappmyweb orchestrate --prompt=\"" + prompt + "\"\n[SYSTEM] Initializing LangGraph multi-agent workspace...\n");
     setAgentThoughts(["Decomposing natural language prompt into architecture specification and task graph."]);
 
     try {
@@ -328,7 +328,7 @@ export default function WorkspacePage() {
                     Autonomous SWE Prompt Engine
                   </h2>
                   <p className="text-xs text-zinc-400">
-                    Describe any software requirement — DevAgent decomposes, codes, tests, and self-heals in Docker.
+                    Describe any software requirement — MyAppMyWeb decomposes, codes, tests, and self-heals in Docker.
                   </p>
                 </div>
               </div>

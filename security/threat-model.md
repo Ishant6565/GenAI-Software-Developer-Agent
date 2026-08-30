@@ -1,6 +1,6 @@
-# 🛡️ DevAgent AI — Threat Model & Attack Matrix
+# 🛡️ MyAppMyWeb — Threat Model & Attack Matrix
 
-This document defines the formal threat model for DevAgent AI based on **OWASP Top 10 for Large Language Model Applications** and **STRIDE** methodology.
+This document defines the formal threat model for MyAppMyWeb based on **OWASP Top 10 for Large Language Model Applications** and **STRIDE** methodology.
 
 ---
 
@@ -26,7 +26,7 @@ This document defines the formal threat model for DevAgent AI based on **OWASP T
 
 ## 🔍 STRIDE Security Assessment
 
-| STRIDE Category | Threat Description | DevAgent AI Mitigation |
+| STRIDE Category | Threat Description | MyAppMyWeb Mitigation |
 | :--- | :--- | :--- |
 | **Spoofing** | Forged user authentication or unauthorized GitHub token usage. | In-memory token management, environment isolation, no persistent secret logging. |
 | **Tampering** | Malicious prompt overrides task DAG to delete host files. | Sandbox root filesystem is mounted `read-only`; workspace directory strictly mounted to `/tmp/workspace`. |
